@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菓子工房こむぎ畑（試作）｜田んぼの町の小さなケーキ屋さん</title>
+<style>
+:root{
+  --cream:#fbf5ea; --cream2:#f4e9d6; --pink:#f3d3d3; --pink-d:#c97f86;
+  --wood:#9b7350; --wood-d:#6e4f35; --ink:#4a3a2e; --line:#e6d6bf;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font:18px/1.9 "Hiragino Maru Gothic ProN","Zen Maru Gothic","Yu Gothic",system-ui,sans-serif;
+  padding-bottom:76px}
+img{max-width:100%}
+a{color:var(--wood-d)}
+.demo-note{background:var(--wood-d);color:#fff;font-size:14px;line-height:1.6;text-align:center;padding:8px 14px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,245,234,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo svg{width:38px;height:38px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:16px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--pink-d)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:28px;text-align:center;margin:0 0 8px;letter-spacing:.08em}
+.sub{text-align:center;color:var(--wood);font-size:15px;letter-spacing:.2em;margin:0 0 40px}
+.photo{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start}
+.photo span{position:absolute;right:12px;bottom:10px;font-size:12px;background:rgba(255,255,255,.8);padding:2px 10px;border-radius:99px;color:var(--wood-d)}
+/* hero */
+.hero{padding:40px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:stretch}
+.hero-photo{min-height:440px;background:
+  radial-gradient(circle at 50% 58%,#fff 0 22%,transparent 23%),
+  radial-gradient(circle at 50% 50%,#f7e2e2 0 30%,transparent 31%),
+  linear-gradient(160deg,#f6e6cf,#eccfc6 60%,#d8b796)}
+.hero-photo .cake{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hero-copy{position:absolute;left:28px;top:28px;max-width:70%}
+.hero-copy p{margin:0;font-size:15px;color:var(--wood-d)}
+.hero-copy h1{margin:6px 0 0;font-size:34px;line-height:1.5;letter-spacing:.06em}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.card h3{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:8px}
+/* calendar */
+.cal{width:100%;border-collapse:collapse;text-align:center;font-size:16px}
+.cal th{font-weight:400;color:var(--wood);font-size:14px;padding:4px 0}
+.cal td{padding:6px 0;border-radius:8px}
+.cal td.off{color:#b9a998;text-decoration:line-through}
+.cal td.today{outline:2px solid var(--pink-d)}
+.cal td.special{background:var(--pink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hours{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px}
+/* recommend */
+.reco{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.item .photo{aspect-ratio:4/3}
+.item h4{margin:12px 0 2px;font-size:19px}
+.item p{margin:0;font-size:16px}
+.price{color:var(--pink-d);font-weight:700}
+.tag{display:inline-block;font-size:13px;background:var(--pink);border-radius:99px;padding:0 10px;margin-left:6px;vertical-align:2px}
+/* about */
+.about{background:var(--cream2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about .photo{aspect-ratio:1/1}
+.about p{margin:0 0 16px}
+.sign{text-align:right;color:var(--wood-d)}
+/* menu */
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:28px}
+.tabs button{font:inherit;font-size:16px;border:2px solid var(--wood);background:#fff;color:var(--wood-d);border-radius:99px;padding:6px 22px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--wood);color:#fff}
+.menu-list{list-style:none;margin:0 auto;padding:0;max-width:760px}
+.menu-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px dotted var(--line)}
+.menu-list small{display:block;font-size:14px;color:var(--wood)}
+/* reserve */
+.reserve{background:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f;list-style:none;padding:0;margin:0 0 32px}
+.flow li{background:var(--cream);border-radius:16px;padding:18px;position:relative;font-size:16px}
+.flow li::before{counter-increment:f;content:counter(f);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pink-d);color:#fff;font-weight:700;margin-bottom:8px}
+.flow b{display:block;font-size:17px}
+.notice{background:var(--pink);border-radius:14px;padding:14px 18px;margin-bottom:28px;font-size:16px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+form label{display:block;margin:0 0 14px;font-size:16px}
+form input,form select,form textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:99px;padding:12px 28px;cursor:pointer;text-decoration:none}
+.btn-pink{background:var(--pink-d);color:#fff}
+.btn-wood{background:var(--wood);color:#fff}
+.tel-box{text-align:center}
+.tel-box .num{font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--wood-d);margin:6px 0}
+#formMsg{margin-top:10px;font-size:15px;color:var(--wood-d)}
+/* access */
+.access-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.map{min-height:340px;border-radius:18px;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),
+  linear-gradient(0deg,transparent 60%,#fff 60% 63%,transparent 63%),
+  repeating-linear-gradient(45deg,#dfe8cf 0 14px,#d4e0c0 14px 28px);position:relative}
+.map .pin{position:absolute;left:50%;top:38%;transform:translate(-50%,-100%);font-size:40px}
+dl{margin:0;display:grid;grid-template-columns:7em 1fr;row-gap:10px;font-size:16px}
+dt{color:var(--wood);font-weight:700}
+dd{margin:0}
+/* update demo */
+.cms{background:var(--cream2)}
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cms ol{margin:0;padding-left:1.4em;font-size:16px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.days button{font:inherit;font-size:15px;padding:6px 0;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.days button.off{background:#e9dccb;color:#9d8b78;text-decoration:line-through}
+footer{background:var(--wood-d);color:#fff;text-align:center;padding:28px 20px;font-size:14px}
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line)}
+.mbar a{display:flex;flex-direction:column;align-items:center;padding:8px 0;font-size:13px;text-decoration:none;color:var(--ink)}
+.mbar a b{font-size:22px;line-height:1.2}
+@media (max-width:820px){
+  nav{display:none}
+  .hero-grid,.about-grid,.res-grid,.access-grid,.cms-grid{grid-template-columns:1fr}
+  .reco{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .hero-photo{min-height:340px}
+  .hero-copy{max-width:none;right:20px;left:20px;top:20px}
+  .hero-copy h1{font-size:24px}
+  .hero-photo .cake{align-items:flex-end;padding-bottom:40px}
+  .hero-photo .cake svg{width:190px}
+  .mbar{display:grid}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-note">これは応募用の試作です（店名・写真・文章・価格はすべて仮のものです）。本番はSTUDIOで作り、営業日やメニューを店主さまがご自分で更新できるようにします。</div>
+
+<header>
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3d3d3"/><path d="M10 26h20v5H10z" fill="#9b7350"/><path d="M12 19h16v7H12z" fill="#fff"/><circle cx="20" cy="15" r="3" fill="#c97f86"/></svg>
+      菓子工房こむぎ畑
+    </a>
+    <nav><ul>
+      <li><a href="#about">お店について</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#reserve">ケーキのご予約</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- トップ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="photo hero-photo">
+        <div class="cake" aria-hidden="true">
+          <svg viewBox="0 0 200 160" width="260"><ellipse cx="100" cy="140" rx="90" ry="12" fill="#d9bfa0"/><rect x="35" y="70" width="130" height="68" rx="10" fill="#fff"/><rect x="35" y="96" width="130" height="10" fill="#f3d3d3"/><path d="M35 78q16 12 32 0t33 0 33 0 32 0" fill="none" stroke="#f0e2cf" stroke-width="6"/><circle cx="62" cy="62" r="10" fill="#d4505e"/><circle cx="100" cy="58" r="10" fill="#d4505e"/><circle cx="138" cy="62" r="10" fill="#d4505e"/></svg>
+        </div>
+        <div class="hero-copy">
+          <p>田んぼと山にかこまれた、小さなケーキ屋さん</p>
+          <h1>地元の牛乳とたまごで、<br>毎朝ていねいに。</h1>
+        </div>
+        <span>メイン写真が入ります</span>
+      </div>
+      <div class="card">
+        <h3>📅 今月の営業日</h3>
+        <div id="calTitle" style="font-weight:700;margin-bottom:6px"></div>
+        <table class="cal" id="cal" aria-label="今月の営業日カレンダー"></table>
+        <div class="legend">
+          <span><i style="background:#fff;border:1px solid #ccc"></i>営業日</span>
+          <span><i style="background:#e9dccb"></i><s>お休み</s></span>
+          <span><i style="background:var(--pink)"></i>クリスマス予約受取日</span>
+        </div>
+        <div class="hours">営業時間　10:00〜18:00（売り切れ次第終了）<br>定休日　月曜・火曜</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 季節のおすすめ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>季節のおすすめ</h2>
+      <p class="sub">SEASONAL</p>
+      <div class="reco">
+        <div class="item"><div class="photo" style="background:linear-gradient(150deg,#f7dede,#e8b9b9)"><span>写真が入ります</span></div>
+          <h4>いちごのショートケーキ<span class="tag">冬限定</span></h4><p>町内のいちご農家さんの朝摘みいちごを使っています。<br><span class="price">480円</span></p></div>
+        <div class="item"><div class="photo" style="background:linear-gradient(150deg,#f3e6cf,#d9b88f)"><span>写真が入ります</span></div>
+          <h4>和栗のモンブラン<span class="tag">冬限定</span></h4><p>丹波の栗を、甘さひかえめのクリームに。<br><span class="price">520円</span></p></div>
+        <div class="item"><div class="photo" style="background:linear-gradient(150deg,#efe3d0,#c9a27c)"><span>写真が入ります</span></div>
+          <h4>こむぎ畑のシュトーレン</h4><p>12月だけの焼き菓子。少しずつ切って、クリスマスまで。<br><span class="price">1,800円</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お店について -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>お店について</h2>
+      <p class="sub">ABOUT</p>
+      <div class="about-grid">
+        <div class="photo" style="background:linear-gradient(160deg,#e9d8bf,#b9946f)"><span>店主・お店の写真が入ります</span></div>
+        <div>
+          <p>生まれ育ったこの町で、「ちょっといい日」に寄ってもらえるお店をつくりたくて、小さなケーキ屋さんをはじめました。</p>
+          <p>牛乳とたまごは町内の牧場から、いちごや栗は近くの農家さんから。季節ごとに変わる地元の味を、できるだけそのまま届けたいと思っています。</p>
+          <p>お誕生日や記念日のケーキも、ひとつずつお作りします。どうぞお気軽にご相談ください。</p>
+          <p class="sign">店主　山田 こむぎ（仮）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section id="menu">
+    <div class="wrap">
+      <h2>メニュー</h2>
+      <p class="sub">MENU</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="teiban">定番ケーキ</button>
+        <button role="tab" aria-selected="false" data-t="kisetsu">季節限定</button>
+        <button role="tab" aria-selected="false" data-t="yaki">焼き菓子</button>
+      </div>
+      <ul class="menu-list" id="menuList"></ul>
+      <p style="text-align:center;font-size:14px;color:var(--wood)">価格はすべて税込です。日によって並ぶ商品が変わります。</p>
+    </div>
+  </section>
+
+  <!-- 予約 -->
+  <section class="reserve" id="reserve">
+    <div class="wrap">
+      <h2>誕生日・記念日ケーキのご予約</h2>
+      <p class="sub">RESERVATION</p>
+      <ol class="flow">
+        <li><b>サイズを選ぶ</b>4号（2〜4人）〜7号（8〜12人）</li>
+        <li><b>ご予約</b>フォームかお電話で受付します</li>
+        <li><b>確認のご連絡</b>2日以内にお店からご連絡します</li>
+        <li><b>店頭で受け取り</b>お代金は受け取りのときにお支払いください</li>
+      </ol>
+      <div class="notice">⏰ <b>受付期限：受け取り日の3日前まで</b>（クリスマスケーキは12月20日まで）。<br>メッセージプレートやろうそくは無料でお付けします。</div>
+      <div class="res-grid">
+        <form id="resForm" class="card" onsubmit="return demoSubmit(event)">
+          <h3>📝 予約フォーム（試作）</h3>
+          <label>お名前<input required placeholder="例）田中 花子"></label>
+          <label>電話番号<input required type="tel" placeholder="例）090-1234-5678"></label>
+          <label>受け取り日<input required type="date" id="pickDate"></label>
+          <label>ケーキ<select><option>いちごのショートケーキ</option><option>チョコレートケーキ</option><option>季節のフルーツタルト</option></select></label>
+          <label>サイズ<select><option>4号（2〜4人）3,200円</option><option>5号（4〜6人）4,000円</option><option>6号（6〜8人）5,000円</option><option>7号（8〜12人）6,200円</option></select></label>
+          <label>プレートのメッセージ<input placeholder="例）はるちゃん おたんじょうび おめでとう"></label>
+          <button class="btn btn-pink" type="submit">この内容で予約する</button>
+          <div id="formMsg" role="status"></div>
+        </form>
+        <div class="card tel-box" style="display:flex;flex-direction:column;justify-content:center">
+          <h3 style="justify-content:center">📞 お電話でのご予約</h3>
+          <p style="margin:0">パソコンやスマホが苦手な方も、お気軽にどうぞ。</p>
+          <div class="num">0790-00-0000</div>
+          <p style="margin:0 0 16px;font-size:15px">受付 10:00〜17:00（月・火曜はお休み）</p>
+          <a class="btn btn-wood" href="tel:0000000000">電話をかける</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section id="access">
+    <div class="wrap">
+      <h2>アクセス・営業時間</h2>
+      <p class="sub">ACCESS</p>
+      <div class="access-grid">
+        <div class="map" role="img" aria-label="地図（本番ではGoogleマップを埋め込みます）"><div class="pin">📍</div><span class="photo" style="position:absolute;right:12px;bottom:10px"><span>本番ではGoogleマップが入ります</span></span></div>
+        <div class="card">
+          <dl>
+            <dt>住所</dt><dd>兵庫県〇〇郡〇〇町 1-2-3（仮）</dd>
+            <dt>営業時間</dt><dd>10:00〜18:00<br>（売り切れ次第終了）</dd>
+            <dt>定休日</dt><dd>月曜・火曜<br>（臨時休業はカレンダーでお知らせします）</dd>
+            <dt>駐車場</dt><dd>お店の前に6台</dd>
+            <dt>お車で</dt><dd>〇〇ICから約10分。<br>県道〇号線沿い、白い看板が目印です。</dd>
+            <dt>電話</dt><dd>0790-00-0000</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 更新のしかた（提案用） -->
+  <section class="cms" id="update">
+    <div class="wrap">
+      <h2>店主さまの更新イメージ</h2>
+      <p class="sub">FOR THE OWNER（提案用）</p>
+      <div class="cms-grid">
+        <div class="card">
+          <h3>🖊 営業日とおすすめは、スマホから変えられます</h3>
+          <ol>
+            <li>STUDIOの管理画面を開く</li>
+            <li>「営業日」の日付をタップして、お休みに切り替える</li>
+            <li>「季節のおすすめ」の写真と文章を差し替える</li>
+            <li>「公開」を押す</li>
+          </ol>
+          <p style="font-size:15px;margin:14px 0 0">納品のときに、画面の写真つきの「更新マニュアル」をお渡しし、オンラインで一緒に一度操作します。</p>
+        </div>
+        <div class="card">
+          <h3>試してみてください</h3>
+          <p style="margin:0;font-size:15px">下の日付を押すと、上のカレンダーのお休みが切り替わります（今月分）。</p>
+          <div class="days" id="toggleDays"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  菓子工房こむぎ畑（試作）　兵庫県〇〇郡〇〇町<br>
+  制作の試作：ノヤテック
+</footer>
+
+<nav class="mbar" aria-label="スマホ用メニュー">
+  <a href="#top"><b>📅</b>営業日</a>
+  <a href="#access"><b>🗺</b>地図</a>
+  <a href="#reserve"><b>🎂</b>予約する</a>
+</nav>
+
+<script>
+// ---- 営業日カレンダー ----
+const now=new Date(), Y=now.getFullYear(), M=now.getMonth();
+const offDays=new Set(); // 臨時休業（店主さまが追加する想定）
+const special=new Set(M===11?[23,24,25]:[]);
+function isClosed(d){const w=new Date(Y,M,d).getDay();return w===1||w===2||offDays.has(d)}
+function drawCal(){
+  document.getElementById('calTitle').textContent=`${Y}年${M+1}月`;
+  const first=new Date(Y,M,1).getDay(), last=new Date(Y,M+1,0).getDate();
+  let h='<tr>'+['日','月','火','水','木','金','土'].map(x=>`<th>${x}</th>`).join('')+'</tr><tr>';
+  for(let i=0;i<first;i++)h+='<td></td>';
+  for(let d=1;d<=last;d++){
+    const c=[]; if(isClosed(d))c.push('off'); if(special.has(d))c.push('special'); if(d===now.getDate())c.push('today');
+    h+=`<td class="${c.join(' ')}" aria-label="${M+1}月${d}日 ${isClosed(d)?'お休み':'営業'}">${d}</td>`;
+    if((first+d)%7===0&&d<last)h+='</tr><tr>';
+  }
+  document.getElementById('cal').innerHTML=h+'</tr>';
+  const t=document.getElementById('toggleDays'); t.innerHTML='';
+  for(let d=1;d<=last;d++){const b=document.createElement('button');b.type='button';b.textContent=d;if(isClosed(d))b.className='off';
+    const w=new Date(Y,M,d).getDay(); if(w===1||w===2){b.disabled=true;b.title='定休日'}
+    b.onclick=()=>{offDays.has(d)?offDays.delete(d):offDays.add(d);drawCal()};t.appendChild(b)}
+}
+drawCal();
+
+// ---- メニュー ----
+const menus={
+  teiban:[['いちごのショートケーキ','いちばん人気。ふわふわのスポンジです',420],['濃厚チョコレートケーキ','ビターなチョコを使った大人の味',450],['なめらかプリン','町内の牧場のたまごと牛乳で',300],['ベイクドチーズケーキ','しっとり、どっしり',400]],
+  kisetsu:[['いちごのショートケーキ（冬）','朝摘みいちごをたっぷり',480],['和栗のモンブラン','丹波の栗を使っています',520],['ゆずのタルト','12月〜1月だけ',460]],
+  yaki:[['こむぎ畑のシュトーレン','12月だけの焼き菓子',1800],['バタークッキー（10枚）','手みやげにどうぞ',650],['焼きドーナツ','やさしい甘さ',220]]
+};
+function drawMenu(k){document.getElementById('menuList').innerHTML=menus[k].map(([n,s,p])=>`<li><div>${n}<small>${s}</small></div><div class="price">${p.toLocaleString()}円</div></li>`).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));drawMenu(b.dataset.t)});
+drawMenu('teiban');
+
+// ---- 予約フォーム（試作：送信しません） ----
+const pd=document.getElementById('pickDate'); const min=new Date(); min.setDate(min.getDate()+3);
+pd.min=min.toISOString().slice(0,10);
+function demoSubmit(e){e.preventDefault();
+  const d=new Date(pd.value); const day=d.getDate();
+  if(d.getMonth()===M&&isClosed(day)){document.getElementById('formMsg').textContent='その日はお休みです。ほかの日をお選びください。';return false}
+  document.getElementById('formMsg').textContent='（試作のため送信はしていません）本番では、お店にメールが届き、お客さまにも受付メールが自動で届きます。';return false}
+</script>
+</body>
+</html>
